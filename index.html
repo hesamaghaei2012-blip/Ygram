@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Ygram</title>
+<link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#070708"><link rel="icon" href="/icon-192.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{--y:#ffd400;--o:#ff9f00;--c:#121214;--c2:#1b1b1f;--m:#85858c;color-scheme:dark}
+*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+html,body{height:100%;background:#070708;color:#f3f3f3;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;background-image:radial-gradient(#ffd40018 1px,transparent 1px);background-size:26px 26px;animation:dr 12s linear infinite;z-index:0}
+@keyframes dr{to{background-position:26px 26px}}
+button{border:0;background:none;color:inherit;cursor:pointer;font-size:inherit}
+.hex{clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%)}
+.btn{background:linear-gradient(135deg,var(--y),var(--o));color:#000;font-weight:800;padding:14px;border-radius:14px;width:100%;font-size:16px;transition:transform .15s,box-shadow .2s;box-shadow:0 0 24px #ffd40044}.btn:active{transform:scale(.96)}
+input{background:var(--c2);border:2px solid #2a2a30;color:#fff;padding:13px;border-radius:14px;width:100%;font-size:16px;outline:0;transition:border-color .2s}input:focus{border-color:var(--y)}
+#app{position:relative;z-index:1;height:100%;max-width:1100px;margin:auto;padding:10px;display:flex;gap:10px}
+.scr{display:none;width:100%;height:100%;gap:10px}.scr.on{display:flex}
+#login{align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:14px}
+.logo{width:110px;height:110px;background:linear-gradient(135deg,var(--y),var(--o));display:grid;place-items:center;font-size:52px;font-weight:900;color:#000;animation:fl 3s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px) rotate(6deg)}}
+h1{font-size:34px;letter-spacing:2px;color:var(--y)}.box{width:100%;max-width:340px;display:flex;flex-direction:column;gap:12px}.hint{color:var(--m);font-size:13px}
+.panel{background:var(--c);border:1px solid #26262c;border-radius:26px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px #000a}
+#side{width:100%;max-width:360px}
+.hd{padding:12px;display:flex;align-items:center;gap:10px}.hd h2{flex:1;font-size:18px;color:var(--y)}
+.ic{width:40px;height:40px;background:var(--c2);display:grid;place-items:center;font-size:17px;flex:none;border-radius:14px;transition:background .2s}.ic:hover{background:#2a2a30}
+#list{flex:1;overflow:auto;padding:6px 10px;display:flex;flex-direction:column;gap:6px}
+.ch{display:flex;gap:12px;padding:10px;align-items:center;cursor:pointer;border-radius:18px;background:var(--c2);border-left:4px solid transparent;transition:.2s;animation:in .3s backwards}.ch:hover{transform:translateX(3px)}.ch.a{border-left-color:var(--y);background:#26230f}
+.av{width:48px;height:50px;display:grid;place-items:center;font-weight:800;color:#000;background:linear-gradient(135deg,var(--y),var(--o));flex:none;position:relative}
+.dot{position:absolute;right:-1px;bottom:3px;width:12px;height:12px;border-radius:50%;background:#3ddc84;border:2px solid var(--c2)}
+.ch .i{flex:1;min-width:0}.ch b{display:block}.ch small{color:var(--m);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bd{background:var(--y);color:#000;border-radius:10px;min-width:22px;padding:2px 7px;font-size:12px;font-weight:800;text-align:center}
+#chat{flex:1;display:none;min-width:0}#chat.on{display:flex}
+#msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:5px}
+.m{max-width:76%;padding:9px 14px;line-height:1.45;word-break:break-word;animation:pop .3s cubic-bezier(.2,1.5,.4,1);cursor:pointer;position:relative}
+.noan .m{animation:none}
+@keyframes pop{from{opacity:0;transform:scale(.7) skewX(-6deg) translateY(14px)}}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.m.me{align-self:flex-end;background:linear-gradient(135deg,var(--y),var(--o));color:#000;clip-path:polygon(0 0,100% 0,100% 72%,94% 100%,0 100%);border-radius:16px 4px 0 16px}
+.m.ot{align-self:flex-start;background:var(--c2);clip-path:polygon(0 0,100% 0,100% 100%,6% 100%,0 72%);border-radius:4px 16px 16px 0}
+.m s{display:block;font-size:10px;opacity:.6;text-decoration:none;text-align:right;margin-top:2px}
+.rp{border-left:3px solid #0006;background:#0002;border-radius:6px;padding:3px 8px;margin-bottom:5px;font-size:12px;opacity:.85}.ot .rp{border-color:var(--y);background:#ffd40014}
+.act{display:none;gap:6px;margin-top:6px}.sel .act{display:flex}.act button{background:#0003;border-radius:8px;padding:3px 9px;font-size:13px}.ot .act button{background:#ffffff14}
+.ty{display:flex;gap:4px;align-self:flex-start;padding:12px 16px;background:var(--c2);border-radius:16px}.ty i{width:7px;height:7px;border-radius:50%;background:var(--y);animation:b 1s infinite}.ty i:nth-child(2){animation-delay:.15s}.ty i:nth-child(3){animation-delay:.3s}@keyframes b{50%{transform:translateY(-6px)}}
+#strip{display:none;padding:6px 14px;font-size:13px;color:var(--y);border-top:1px solid #26262c;justify-content:space-between}#strip.on{display:flex}
+#emo{display:none;flex-wrap:wrap;gap:4px;padding:8px 12px;border-top:1px solid #26262c}#emo.on{display:flex}#emo button{font-size:22px;padding:3px;transition:transform .15s}#emo button:hover{transform:scale(1.35)}
+.bar{display:flex;gap:8px;padding:10px;border-top:1px solid #26262c;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}.bar input{border-radius:24px}
+.send{width:48px;height:50px;background:linear-gradient(135deg,var(--y),var(--o));color:#000;font-size:20px;flex:none}
+.sp{position:fixed;width:6px;height:6px;border-radius:50%;background:var(--y);pointer-events:none;z-index:99;animation:sp .6s ease-out forwards}@keyframes sp{to{transform:translate(var(--x),var(--z));opacity:0}}
+#toast{position:fixed;top:12px;left:50%;transform:translate(-50%,-120px);background:var(--y);color:#000;padding:11px 18px;border-radius:14px;font-weight:700;z-index:100;transition:transform .35s cubic-bezier(.2,1.4,.4,1)}#toast.on{transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:#000c;z-index:50;display:none;align-items:center;justify-content:center;padding:20px}.modal.on{display:flex}
+.card{background:var(--c);border:1px solid var(--y);border-radius:24px;padding:20px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:12px;animation:pop .3s}
+.own{background:var(--y);color:#000;border-radius:8px;padding:1px 8px;font-size:11px;font-weight:800}
+.empty{flex:1;display:grid;place-items:center;color:var(--m);text-align:center}#chat.on~.empty{display:none}.back{display:none}
+@media(max-width:720px){#app{padding:0}.panel{border-radius:0;border:0}#side{max-width:none}#chat{position:absolute;inset:0;z-index:5;background:#070708}.back{display:grid}.empty{display:none}}
+</style></head><body><div id="toast"></div>
+<div id="app">
+<section class="scr on" id="login"><div class="logo hex">Y</div><h1>YGRAM</h1><p class="hint">Fast. Private. Yellow.</p>
+<div class="box"><input id="un" placeholder="Username" autocapitalize="none" autocomplete="username"><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><div id="nmf" style="display:none;gap:8px;flex-direction:column"><input id="fn" placeholder="First name"><input id="ln" placeholder="Last name"></div><button class="btn" id="bl">Sign in</button><button class="hint" id="sw" style="padding:6px">New here? Create an account</button></div></section>
+<section class="scr" id="main"><div id="side" class="panel"><div class="hd"><button class="ic" id="gear">☰</button><h2>Ygram</h2><button class="ic" id="saved" title="Saved messages">🔖</button><button class="ic" id="plus">✎</button></div>
+<div style="padding:0 12px 8px"><input id="q" placeholder="Search…"></div><div id="list"></div></div>
+<div id="chat" class="panel" style="flex-direction:column"><div class="hd"><button class="ic back" id="bk">←</button><div class="av hex" id="cav" style="width:42px;height:44px"></div><div style="flex:1"><h2 id="cn" style="font-size:16px;color:#fff"></h2><small id="cs" class="hint"></small></div></div>
+<div id="msgs"></div><div id="strip"><span id="stx"></span><button id="stc">✕</button></div><div id="emo"></div>
+<div class="bar"><button class="ic" id="eb">😊</button><input id="mi" placeholder="Message…" autocomplete="off"><button class="send hex" id="sn">➤</button></div></div>
+<div class="empty panel">Select a chat to start messaging</div></section></div>
+<div class="modal" id="mod"><div class="card" id="card"></div></div>
+<script>
+const $=id=>document.getElementById(id);let ws,S={me:'',name:'',owner:'',msgs:[],names:{},unread:{},on:new Set()},cur=null,tok=localStorage.getItem('yg_tok'),typT,rep=null,edt=null,extra=[],ltok='';
+const T=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3500)};
+const api=async(u,b)=>{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})});const j=await r.json();if(!r.ok)throw new Error(j.error||'Error');return j};
+const norm=p=>p.trim().toLowerCase().replace(/^@/,'');
+let reg=false;$('sw').onclick=()=>{reg=!reg;$('nmf').style.display=reg?'flex':'none';$('bl').textContent=reg?'Create account':'Sign in';$('sw').textContent=reg?'Have an account? Sign in':'New here? Create an account'};
+$('bl').onclick=async()=>{try{const j=await api(reg?'/api/register':'/api/login',{username:norm($('un').value),first:$('fn').value,last:$('ln').value,password:$('pw').value});tok=j.token;localStorage.setItem('yg_tok',tok);connect()}catch(e){T(e.message)}};
+$('pw').onkeydown=e=>{if(e.key=='Enter')$('bl').click()};
+function connect(){ws=new WebSocket((location.protocol=='https:'?'wss://':'ws://')+location.host);
+ws.onopen=()=>ws.send(JSON.stringify({t:'auth',token:tok}));ws.onclose=()=>{if(tok&&S.me)setTimeout(connect,1500)};
+ws.onmessage=e=>{const m=JSON.parse(e.data);
+if(m.t=='bad'){localStorage.removeItem('yg_tok');tok=null;return}
+if(m.t=='init'){Object.assign(S,{me:m.me,name:m.name,owner:m.owner,msgs:m.msgs,names:m.names,on:new Set(m.online)});document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));$('main').classList.add('on');renderList();if(cur)openChat(cur)}
+if(m.t=='msg'){Object.assign(S.names,m.names);S.msgs.push(m.msg);const o=peer(m.msg);
+ if(cur==o){addMsg(m.msg);$('ty')&&$('ty').remove();if(m.msg.from!=S.me)ws.send(JSON.stringify({t:'read',peer:o}))}else if(m.msg.from!=S.me)S.unread[o]=(S.unread[o]||0)+1;renderList()}
+if(m.t=='edit'){const x=S.msgs.find(y=>y.id==m.id);if(x){x.text=m.text;x.edited=true;redraw()}}
+if(m.t=='del'){S.msgs=S.msgs.filter(y=>y.id!=m.id);redraw();renderList()}
+if(m.t=='read'){S.msgs.forEach(x=>{if(x.from==S.me&&x.to==m.by)x.read=true});redraw()}
+if(m.t=='pres'){m.on?S.on.add(m.phone):S.on.delete(m.phone);renderList();head()}
+if(m.t=='typing'&&cur==m.from){if(!$('ty')){const d=document.createElement('div');d.id='ty';d.className='ty';d.innerHTML='<i></i><i></i><i></i>';$('msgs').appendChild(d);$('msgs').scrollTop=1e9}clearTimeout(typT);typT=setTimeout(()=>$('ty')&&$('ty').remove(),2000)}
+if(m.t=='found'){S.names[m.u]=m.name;extra.push(m.u);$('mod').classList.remove('on');openChat(m.u)}if(m.t=='nf')T('User not found');if(m.t=='pass')T(m.ok?'Password changed':'Wrong current password, or new one is under 8 characters');if(m.t=='name'){S.name=m.name;S.names[S.me]=m.name;T('Name updated');renderList()}
+if(m.t=='owner'){S.owner=m.owner;T('Owner is now @'+m.owner)}}}
+const peer=x=>x.from==S.me?x.to:x.from,nm=p=>p==S.me?'Saved messages':(S.names[p]||p),ini=p=>p==S.me?'🔖':((S.names[p]||p)[0]||'?').toUpperCase(),tm=t=>new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+function chats(){const c={};S.msgs.forEach(x=>{c[peer(x)]=x});extra.forEach(p=>c[p]=c[p]||null);return Object.entries(c).sort((a,b)=>(b[1]?b[1].ts:9e15)-(a[1]?a[1].ts:9e15))}
+function renderList(){const q=$('q').value.toLowerCase(),l=$('list');l.innerHTML='';chats().filter(([p])=>nm(p).toLowerCase().includes(q)||p.includes(q)).forEach(([p,x])=>{const d=document.createElement('div');d.className='ch'+(cur==p?' a':'');const u=S.unread[p];
+d.innerHTML=`<div class="av hex">${ini(p)}${S.on.has(p)&&p!=S.me?'<i class="dot"></i>':''}</div><div class="i"><b></b><small></small></div>${u?`<span class="bd">${u}</span>`:''}`;d.querySelector('b').textContent=nm(p);d.querySelector('small').textContent=x?(x.from==S.me?'You: ':'')+x.text:'New chat';d.onclick=()=>openChat(p);l.appendChild(d)})}
+$('q').oninput=renderList;
+function head(){if(!cur)return;$('cn').textContent=nm(cur);$('cav').textContent=ini(cur);$('cs').textContent=cur==S.me?'':(S.on.has(cur)?'online':'offline')}
+function addMsg(x){const d=document.createElement('div');d.className='m '+(x.from==S.me?'me':'ot');
+if(x.reply){const r=S.msgs.find(y=>y.id==x.reply);if(r){const q=document.createElement('div');q.className='rp';q.textContent=(r.text||'').slice(0,60);d.appendChild(q)}}
+d.appendChild(document.createTextNode(x.text));const s=document.createElement('s');s.textContent=(x.edited?'edited · ':'')+tm(x.ts)+(x.from==S.me&&x.to!=S.me?(x.read?' ✓✓':' ✓'):'');d.appendChild(s);
+const a=document.createElement('div');a.className='act';const mk=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=e=>{e.stopPropagation();f()};a.appendChild(b)};
+mk('↩ Reply',()=>{rep=x.id;edt=null;strip('Reply: '+x.text.slice(0,40))});if(x.from==S.me){mk('✎ Edit',()=>{edt=x.id;rep=null;$('mi').value=x.text;$('mi').focus();strip('Editing message')});mk('🗑 Delete',()=>ws.send(JSON.stringify({t:'del',id:x.id})))}
+d.appendChild(a);d.onclick=()=>d.classList.toggle('sel');$('msgs').appendChild(d);$('msgs').scrollTop=1e9}
+const strip=t=>{$('stx').textContent=t;$('strip').classList.add('on')};$('stc').onclick=()=>{rep=edt=null;$('mi').value='';$('strip').classList.remove('on')};
+function redraw(){if(!cur)return;const m=$('msgs');m.classList.add('noan');m.innerHTML='';S.msgs.filter(x=>peer(x)==cur).forEach(addMsg);m.classList.remove('noan')}
+function openChat(p){cur=p;S.unread[p]=0;$('chat').classList.add('on');head();redraw();renderList();ws.send(JSON.stringify({t:'read',peer:p}))}
+$('bk').onclick=()=>{cur=null;$('chat').classList.remove('on');renderList()};
+function send(){const v=$('mi').value.trim();if(!v||!cur)return;ws.send(JSON.stringify(edt?{t:'edit',id:edt,text:v}:{t:'msg',to:cur,text:v,reply:rep}));$('stc').onclick();const r=$('sn').getBoundingClientRect();for(let i=0;i<8;i++){const s=document.createElement('i');s.className='sp';const a=Math.random()*6.28,k=30+Math.random()*40;s.style.cssText=`left:${r.left+24}px;top:${r.top+25}px;--x:${Math.cos(a)*k}px;--z:${Math.sin(a)*k}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),600)}}
+$('sn').onclick=send;let lt=0;$('mi').onkeydown=e=>{if(e.key=='Enter')send();else if(cur&&Date.now()-lt>1500){lt=Date.now();ws.send(JSON.stringify({t:'typing',to:cur}))}};
+['😀','😂','😍','🥰','😎','🤔','😢','😡','👍','👎','🙏','🔥','💛','🎉','✨','🚀','👀','💯','🤝','❤️'].forEach(e=>{const b=document.createElement('button');b.textContent=e;b.onclick=()=>{$('mi').value+=e;$('mi').focus()};$('emo').appendChild(b)});$('eb').onclick=()=>$('emo').classList.toggle('on');
+const modal=h=>{$('card').innerHTML=h;$('mod').classList.add('on')};$('mod').onclick=e=>{if(e.target==$('mod'))$('mod').classList.remove('on')};
+$('saved').onclick=()=>{extra.push(S.me);openChat(S.me)};
+$('plus').onclick=()=>{modal('<h2 style="color:var(--y)">New chat</h2><input id="np" placeholder="Username" autocapitalize="none"><button class="btn" id="go">Start chat</button>');$('go').onclick=()=>ws.send(JSON.stringify({t:'find',u:norm($('np').value)}))};
+$('gear').onclick=()=>{const o=S.me==S.owner;modal(`<h2 style="color:var(--y)">Settings</h2><p>@${S.me} ${o?'<span class="own">OWNER</span>':''}</p><input id="nn" placeholder="Display name"><button class="btn" id="sv">Save name</button>`+(o?`<input id="no" placeholder="New owner username"><button class="btn" id="so">Change owner</button>`:`<p class="hint">Owner: @${S.owner}</p>`)+`<input id="op" type="password" placeholder="Current password"><input id="np2" type="password" placeholder="New password (8+ characters)"><button class="btn" id="cp">Change password</button><button class="btn" style="background:#2a2a30;color:#fff;box-shadow:none" id="lo">Log out</button>`);$('cp').onclick=()=>ws.send(JSON.stringify({t:'pass',old:$('op').value,new:$('np2').value}));
+$('nn').value=S.name;$('sv').onclick=()=>ws.send(JSON.stringify({t:'name',name:$('nn').value}));if(o)$('so').onclick=()=>{ws.send(JSON.stringify({t:'owner',u:norm($('no').value)}));$('mod').classList.remove('on')};$('lo').onclick=()=>{localStorage.removeItem('yg_tok');location.reload()}};
+if(tok)connect();if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
+</script></body></html>
