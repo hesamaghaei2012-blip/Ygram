@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: ygram
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: OWNER_USER
+        sync: false
+      - key: OWNER_FIRST
+        sync: false
+      - key: OWNER_LAST
+        sync: false
+      - key: OWNER_PASS
+        sync: false
